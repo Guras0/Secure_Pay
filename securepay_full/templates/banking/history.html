@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Transaction history | SecurePay{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">ACCOUNT ACTIVITY</span><h1>Transaction history</h1><p class="muted">Search and filter your recorded transactions.</p></div><a class="button secondary" href="{% url 'dashboard' %}">← Dashboard</a></div>
+<section class="content-card">
+<form method="get" class="filters"><input type="search" name="q" value="{{ search }}" placeholder="Search recipient, note or status"><select name="risk"><option value="">All risk levels</option><option value="LOW" {% if selected_risk == "LOW" %}selected{% endif %}>Low</option><option value="MEDIUM" {% if selected_risk == "MEDIUM" %}selected{% endif %}>Medium</option><option value="HIGH" {% if selected_risk == "HIGH" %}selected{% endif %}>High</option></select><select name="type"><option value="">All types</option><option value="DEPOSIT" {% if selected_type == "DEPOSIT" %}selected{% endif %}>Deposit</option><option value="TRANSFER" {% if selected_type == "TRANSFER" %}selected{% endif %}>Transfer</option></select><button class="button primary" type="submit">Apply filters</button><a class="button secondary" href="{% url 'history' %}">Clear</a></form>
+{% include "banking/transaction_table.html" %}
+</section>
+{% endblock %}

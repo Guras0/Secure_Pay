@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}SecurePay | Digital banking demo{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <span class="eyebrow">SMARTER DIGITAL PAYMENTS</span>
+    <h1>Payments made simple.<br><span>Security built in.</span></h1>
+    <p class="hero-copy">A learning project that demonstrates digital wallets, transaction records and rule-based fraud monitoring.</p>
+    <div class="hero-actions"><a class="button primary" href="{% url 'register' %}">Get started</a><a class="button secondary" href="{% url 'login' %}">Sign in</a></div>
+    <p class="small muted">Demo environment only — no real banking services.</p>
+  </div>
+  <div class="hero-panel"><div class="panel-top"><span>SECUREPAY WALLET</span><span class="live-dot">● DEMO</span></div><div class="balance-label">Available balance</div><div class="hero-balance">£2,500.00</div><div class="fake-line"></div><div class="panel-bottom"><span>Protected payments</span><span>✓</span></div></div>
+</section>
+<section class="feature-grid">
+  <article class="feature"><div class="feature-icon">↔</div><h3>Easy transfers</h3><p>Send simulated funds between registered SecurePay users.</p></article>
+  <article class="feature"><div class="feature-icon">⌕</div><h3>Fraud monitoring</h3><p>Assess transactions using transparent risk rules.</p></article>
+  <article class="feature"><div class="feature-icon">▤</div><h3>Clear history</h3><p>Review, search and filter your transaction records.</p></article>
+</section>
+{% endblock %}

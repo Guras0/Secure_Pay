@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | SecurePay{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">YOUR OVERVIEW</span><h1>Good to see you, {{ request.user.username }}.</h1><p class="muted">Here is your SecurePay demo account.</p></div><a class="button secondary" href="{% url 'history' %}">View all transactions →</a></div>
+<section class="stats-grid">
+  <article class="stat-card balance-card"><span>Available balance</span><strong>£{{ wallet.balance|floatformat:2 }}</strong><small>Simulated wallet balance</small></article>
+  <article class="stat-card"><span>Total transactions</span><strong>{{ transaction_count }}</strong><small>Recorded in your account</small></article>
+  <article class="stat-card"><span>Account status</span><strong class="status-good">● Active</strong><small>Demo account</small></article>
+</section>
+<section class="action-grid">
+  <article class="content-card"><div class="card-heading"><div><span class="eyebrow">ADD FUNDS</span><h2>Deposit money</h2></div><span class="round-icon">＋</span></div><p class="muted">Add simulated funds to your wallet.</p>
+    <form method="post" action="{% url 'deposit' %}" class="stack-form">{% csrf_token %}<label>Amount (£)<input type="number" name="amount" min="0.01" step="0.01" placeholder="100.00" required></label><button class="button primary full" type="submit">Deposit funds</button></form>
+  </article>
+  <article class="content-card"><div class="card-heading"><div><span class="eyebrow">SEND MONEY</span><h2>Make a transfer</h2></div><span class="round-icon">↗</span></div><p class="muted">Transfer simulated funds to another registered user.</p>
+    <form method="post" action="{% url 'transfer' %}" class="stack-form">{% csrf_token %}<label>Recipient username<input type="text" name="recipient" placeholder="e.g. alex" required></label><label>Amount (£)<input type="number" name="amount" min="0.01" step="0.01" placeholder="50.00" required></label><button class="button primary full" type="submit">Review and send</button></form>
+  </article>
+</section>
+<section class="content-card history-card"><div class="card-heading"><div><span class="eyebrow">LATEST ACTIVITY</span><h2>Recent transactions</h2></div><a href="{% url 'history' %}">See all →</a></div>
+  {% include "banking/transaction_table.html" %}
+</section>
+{% endblock %}

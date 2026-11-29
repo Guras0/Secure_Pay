@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Log in | SecurePay{% endblock %}
+{% block content %}
+<div class="auth-card"><span class="eyebrow">WELCOME BACK</span><h1>Log in to SecurePay</h1>
+<form method="post" class="stack-form">{% csrf_token %}
+  {% if form.non_field_errors %}<div class="error">{{ form.non_field_errors }}</div>{% endif %}
+  <label>Username{{ form.username }}</label><label>Password{{ form.password }}</label>
+  <input type="hidden" name="next" value="{{ next }}">
+  <button class="button primary full" type="submit">Log in</button>
+</form><p class="form-foot">New to SecurePay? <a href="{% url 'register' %}">Create an account</a></p></div>
+{% endblock %}
