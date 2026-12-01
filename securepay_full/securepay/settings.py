@@ -2,8 +2,17 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = "dev-only-change-this-before-deployment"
-DEBUG = True
-ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
+DEBUG = False
+
+ALLOWED_HOSTS = [
+    "secure-pay-3.onrender.com",
+    "localhost",
+    "127.0.0.1",
+]
+
+CSRF_TRUSTED_ORIGINS = [
+    "https://secure-pay-3.onrender.com",
+]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
